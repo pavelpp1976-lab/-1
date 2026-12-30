@@ -1,0 +1,666 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05081a">
+<title>Кто ты в крипте 2027? — тест от «Крипто-новостей #1CPU = 1Голос»</title>
+<meta name="description" content="Новогодний мини-квиз канала «Крипто-новости #1CPU = 1Голос»: 6 вопросов — и диагноз готов. Узнай, кто ты в крипте 2027.">
+<meta property="og:title" content="Кто ты в крипте 2027? — новогодний тест">
+<meta property="og:description" content="6 вопросов — и новогодний диагноз готов. Сохрани карточку результата и поделись с друзьями.">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🎅</text></svg>'>
+<style>
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:#05081a;color:#e8ecff;font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:18px 16px 30px}
+.top{text-align:center;padding-top:4px}
+.brand{display:inline-block;text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(9px,2.7vw,11px);font-weight:700;letter-spacing:.24em;text-indent:.24em;color:#f2c14e;opacity:.95}
+.brand span{color:#ffe9a8}
+.brand:hover span{color:#fff}
+h1{margin:10px 0 6px;padding:0 6px;font-weight:800;font-size:clamp(26px,7.2vw,44px);line-height:1.06;letter-spacing:-.015em;color:#ffd679;background:linear-gradient(180deg,#fff3cf 0%,#ffd679 45%,#f0ac3c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 22px rgba(246,196,83,.25))}
+.sub{margin:0 auto;max-width:42ch;color:#9aa3c7;font-size:clamp(12px,2.6vw,15px);line-height:1.45}
+
+.card{margin-top:18px;background:linear-gradient(180deg,rgba(24,30,70,.92),rgba(12,16,40,.96));border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:20px 18px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.card.anin{animation:cardin .3s ease}
+@keyframes cardin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card.swapout{opacity:0;transform:translateX(-14px);transition:opacity .16s ease,transform .16s ease}
+
+.qmeta{display:flex;align-items:center;gap:12px}
+#qCounter{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.14em;color:#f2c14e;white-space:nowrap}
+.qbar{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.qbar-fill{height:100%;width:16%;border-radius:99px;background:linear-gradient(90deg,#34d399,#f2c14e);transition:width .3s ease}
+h2.q{margin:14px 0 16px;font-size:clamp(19px,4.8vw,24px);font-weight:800;line-height:1.25;letter-spacing:-.01em}
+
+.answers{display:flex;flex-direction:column;gap:9px}
+.answer{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:13px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#e8ecff;font-family:inherit;font-weight:600;font-size:14.5px;line-height:1.35;cursor:pointer;transition:background .18s,border-color .18s,transform .14s,color .18s}
+.answer:hover{background:rgba(255,255,255,.09);border-color:rgba(246,196,83,.45);transform:translateY(-1px)}
+.answer:active{transform:scale(.985)}
+.answer .tag{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(246,196,83,.55);color:#f2c14e;display:grid;place-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:12px;background:rgba(246,196,83,.08)}
+.answer.dim{opacity:.45}
+.answer.chosen{background:linear-gradient(180deg,#ffe08a,#f0b64a);color:#2a1c00;border-color:transparent}
+.answer.chosen .tag{background:rgba(0,0,0,.14);border-color:rgba(0,0,0,.25);color:#2a1c00}
+
+/* result */
+.result{text-align:center}
+.remoji{font-size:clamp(54px,15vw,72px);line-height:1;margin-top:4px;filter:drop-shadow(0 6px 24px rgba(246,196,83,.35))}
+.rkicker{margin-top:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.28em;color:#f2c14e;text-transform:uppercase}
+.rname{margin:8px 0 6px;font-size:clamp(25px,6.4vw,36px);font-weight:800;letter-spacing:-.01em;line-height:1.1;color:#ffd679;background:linear-gradient(180deg,#fff3cf 0%,#ffd679 45%,#f0ac3c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.rtag{margin:0 0 12px;font-size:clamp(14px,3.6vw,16.5px);font-weight:600;color:#e2e6ff;line-height:1.4}
+.rdesc{margin:0;font-size:14px;line-height:1.58;color:#aab2d6;text-align:left}
+.rblock{margin-top:12px;padding:11px 14px 12px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);text-align:left}
+.rblock>span{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.2em;color:#f2c14e;text-transform:uppercase;margin-bottom:4px}
+.rblock p{margin:0;font-size:13.5px;line-height:1.45;color:#dfe3ff}
+.rmix{margin:12px 0 0;font-size:12px;color:#8f98bd}
+.ractions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.btn{appearance:none;-webkit-appearance:none;border:0;cursor:pointer;font-family:inherit;font-weight:800;border-radius:999px;transition:transform .14s ease,box-shadow .2s ease,background .2s}
+.btn:active{transform:scale(.965)}
+.btn.primary{background:linear-gradient(180deg,#ffe08a 0%,#f5b84e 100%);color:#2a1c00;font-size:14px;padding:13px 18px;box-shadow:0 10px 30px rgba(246,196,83,.3),inset 0 1px 0 rgba(255,255,255,.65)}
+.btn.ghost{background:rgba(255,255,255,.07);color:#e8ecff;border:1px solid rgba(255,255,255,.16);font-weight:700;font-size:13px;padding:13px 16px}
+.btn.ghost:hover{background:rgba(255,255,255,.11)}
+.rfoot{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:4px;font-size:11px;color:#7f88ae}
+.rfoot a{color:#f2c14e;text-decoration:none}
+.rfoot a:hover{text-decoration:underline}
+
+.foot{margin-top:16px;text-align:center;font-size:11px;color:#6f7899;line-height:1.4}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:30;background:#1c1440f2;border:1px solid rgba(255,255,255,.18);color:#e8ecff;font-size:13px;font-weight:600;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:88vw;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://max.ru/channel_se14469211_biz" target="_blank" rel="noopener">КРИПТО-НОВОСТИ <span>#1CPU = 1ГОЛОС</span></a>
+    <h1>Кто ты в крипте 2027?</h1>
+    <p class="sub">6 вопросов — и новогодний диагноз готов</p>
+  </header>
+
+  <main>
+    <section class="card" id="quizCard" aria-live="polite">
+      <div class="qmeta">
+        <span id="qCounter">Вопрос 1 из 6</span>
+        <div class="qbar"><div class="qbar-fill" id="qbarFill"></div></div>
+      </div>
+      <h2 class="q" id="qText">…</h2>
+      <div class="answers" id="answers"></div>
+    </section>
+
+    <section class="card result" id="resultCard" hidden>
+      <div class="remoji" id="rEmoji" aria-hidden="true">🎅</div>
+      <div class="rkicker">Твой новогодний диагноз · 2027</div>
+      <h2 class="rname" id="rName">…</h2>
+      <p class="rtag" id="rTag">…</p>
+      <p class="rdesc" id="rDesc">…</p>
+      <div class="rblock"><span>Суперсила</span><p id="rPower">…</p></div>
+      <div class="rblock"><span>Пожелание на 2027</span><p id="rWish">…</p></div>
+      <p class="rmix" id="rMix"></p>
+      <div class="ractions">
+        <button class="btn primary" id="saveBtn" type="button">📸 Сохранить картинку</button>
+        <button class="btn ghost" id="shareBtn" type="button">Скопировать результат</button>
+        <button class="btn ghost" id="retryBtn" type="button">Пройти заново</button>
+      </div>
+      <div class="rfoot">
+        <span>«Крипто-новости #1CPU = 1Голос» — новости, календарь и антискам</span>
+        <a href="https://max.ru/channel_se14469211_biz" target="_blank" rel="noopener">max.ru/channel_se14469211_biz ↗</a>
+        <a href="index.html">🎄 Открытка «КриптоЁлка 2027» →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Шуточный тест. Не инвестиционная рекомендация и не обещание доходности.</footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ================== background: stars & snow ================== */
+const bg = document.getElementById('bg');
+const g = bg.getContext('2d');
+let W = 0, H = 0, DPR = 1, snow = [], stars = [], snowSprite = null, skyGrad = null;
+const REDUCED = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU = Math.PI * 2;
+const rnd = (a, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function makeCanvas(w, h){ const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+function makeSnowSprite(){
+  const s = 32, c = makeCanvas(s, s), x = c.getContext('2d');
+  const rg = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+  rg.addColorStop(0, 'rgba(255,255,255,0.95)');
+  rg.addColorStop(0.4, 'rgba(255,255,255,0.55)');
+  rg.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = rg; x.fillRect(0, 0, s, s);
+  return c;
+}
+
+function buildBg(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = Math.max(1, window.innerWidth || 1);
+  H = Math.max(1, window.innerHeight || 1);
+  bg.width = Math.round(W * DPR);
+  bg.height = Math.round(H * DPR);
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  skyGrad = g.createLinearGradient(0, 0, 0, H);
+  skyGrad.addColorStop(0, '#070b20');
+  skyGrad.addColorStop(0.5, '#0c1233');
+  skyGrad.addColorStop(1, '#1a1445');
+
+  stars = [];
+  for (let i = 0; i < 80; i++){
+    stars.push({ x: rnd(W), y: rnd(H * 0.8), r: rnd(0.5, 1.4), phase: rnd(TAU), speed: rnd(0.8, 2.2) });
+  }
+  if (!snowSprite) snowSprite = makeSnowSprite();
+  snow = [];
+  const n = clamp(Math.round(W * H / (REDUCED ? 24000 : 13000)), 30, 140);
+  for (let i = 0; i < n; i++){
+    snow.push({ x: rnd(W), y: rnd(H), r: rnd(0.8, 2.4), speed: rnd(12, 36) * (REDUCED ? 0.45 : 1), swayA: rnd(5, 18), swayF: rnd(0.4, 1.2), phase: rnd(TAU), a: rnd(0.25, 0.65) });
+  }
+}
+
+const t0 = performance.now();
+let last = t0;
+function frame(now){
+  requestAnimationFrame(frame);
+  if (!skyGrad) return;
+  const t = (now - t0) / 1000;
+  const dt = Math.min(Math.max((now - last) / 1000, 0), 0.05);
+  last = now;
+
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.fillStyle = skyGrad;
+  g.fillRect(0, 0, W, H);
+
+  g.fillStyle = '#ffffff';
+  for (const s of stars){
+    g.globalAlpha = 0.18 + 0.45 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+    g.beginPath(); g.arc(s.x, s.y, s.r, 0, TAU); g.fill();
+  }
+  g.globalAlpha = 1;
+
+  for (const f of snow){
+    f.y += f.speed * dt;
+    f.x += Math.sin(t * f.swayF + f.phase) * f.swayA * dt;
+    if (f.y > H + 12){ f.y = -12; f.x = rnd(W); }
+    if (f.x < -14) f.x = W + 12; else if (f.x > W + 14) f.x = -12;
+    const a = f.a * (0.72 + 0.28 * Math.sin(t * 1.3 + f.phase));
+    const s = f.r * 4.2;
+    g.globalAlpha = clamp(a, 0, 1);
+    g.drawImage(snowSprite, f.x - s / 2, f.y - s / 2, s, s);
+  }
+  g.globalAlpha = 1;
+}
+
+/* ================== quiz data ================== */
+const ARCHETYPES = [
+  { id: 'holder',  emoji: '🎅', name: 'ХОДЛЕР-ДЕД МОРОЗ',
+    tag: 'Ты не продаёшь. Никогда. Даже когда очень надо.',
+    desc: 'Твои монеты пережили три хайпа и два обвала — и всё ещё лежат на том же кошельке. Ты не смотришь на график: график смотрит на тебя с уважением.',
+    power: 'Стальные нервы и память о том, зачем ты всё это покупал.',
+    wish: 'Пусть ожидание окажется короче, чем кажется.' },
+  { id: 'scalper', emoji: '⚡', name: 'СКАЛЬПЕР-БЕЛКА',
+    tag: 'Ты открываешь график быстрее, чем будильник.',
+    desc: 'Пять минут — сделка, ещё пять — вторая. Твоя биржа помнит тебя лучше, чем школьный дневник. Скучно не бывает: бывает только «ещё одна минутка».',
+    power: 'Скорость реакции и талант замечать всё первым.',
+    wish: 'Пусть комиссии будут ниже, а поводов для сделок — только стоящих.' },
+  { id: 'sleuth',  emoji: '🕵️', name: 'DYOR-СЫЩИК',
+    tag: 'Ты читаешь whitepaper вместо гороскопов.',
+    desc: 'Пока другие верят скриншотам, ты открываешь контракт и находишь там то, о чём молчал чат. Твоё любимое выражение — «а покажи-ка адрес».',
+    power: 'Независимое мышление и привычка проверять до, а не после.',
+    wish: 'Пусть находки приносят не только спокойствие, но и поводы для радости.' },
+  { id: 'hamster', emoji: '🐹', name: 'ХОМЯК-МАКСИМАЛИСТ',
+    tag: 'У тебя 40 токенов, и ты помнишь, зачем купил три.',
+    desc: 'Ты веришь во всё сразу и немножко — в каждое. Портфель похож на ёлку: блестит, рябит, но местами очень красив.',
+    power: 'Азарт и оптимизм, которым можно зарядить целый чат.',
+    wish: 'Пусть из сорока выстрелит хотя бы один — в правильную сторону.' },
+  { id: 'stopper', emoji: '🛡️', name: 'СТОП-ЛОСС-СТОРОЖ',
+    tag: 'У тебя всегда есть план Б. И он уже записан.',
+    desc: 'Ты входишь с расчётом, выходишь с условием и никогда не споришь с рынком в три часа ночи. Скучно? Зато спокойно.',
+    power: 'Дисциплина и способность сначала посчитать, потом нажать.',
+    wish: 'Пусть план работает, а пригодится он как можно реже.' },
+  { id: 'farmer',  emoji: '🌾', name: 'ФАРМЕР-ОГОРОДНИК',
+    tag: 'Ты собираешь аирдропы как урожай — по сезону.',
+    desc: 'Твои кошельки — грядки: где-то полил, где-то поставил в стейк, где-то забыл — и оно само выросло. Главное — терпение.',
+    power: 'Терпение садовника и чутьё на «а где тут дают?».',
+    wish: 'Пусть урожай 2027-го будет больше, чем газ за его сбор.' },
+  { id: 'zen',     emoji: '🧘', name: 'КРИПТО-ДЗЕН',
+    tag: 'Ты не читаешь чаты — и поэтому спокоен.',
+    desc: 'Ты знаешь, что рынок шумит, и не обязан слушать каждый шум. Новости — по делу, паника — мимо, сон — по расписанию.',
+    power: 'Внутренняя тишина и здоровый сон.',
+    wish: 'Пусть поводов выходить из дзена будет меньше.' },
+  { id: 'memplord', emoji: '😎', name: 'МЕМ-ЛОРД',
+    tag: 'Твой портфель — это настроение, а не цифры.',
+    desc: 'Ты первым приносишь в чат свежий мем и последним — плохие новости. С тобой даже красные свечи выглядят смешно.',
+    power: 'Юмор и умение держать лицо, когда всё летит.',
+    wish: 'Пусть в 2027-м поводов для мемов будет больше, чем для грусти.' }
+];
+
+const QUIZ = [
+  { q: 'Утро 1 января. Первым делом ты открываешь…',
+    a: [
+      { t: 'График — ещё до холодильника', w: { scalper: 4 } },
+      { t: 'Новости «КриптоРадара»', w: { sleuth: 2, zen: 1 } },
+      { t: 'Список «что проверить в 2027-м»', w: { stopper: 3, sleuth: 1 } },
+      { t: 'Ничего. Всё и так под контролем', w: { holder: 2, zen: 2 } }
+    ] },
+  { q: 'Твой портфель в 2027-м — это…',
+    a: [
+      { t: 'Один любимый актив. Навсегда', w: { holder: 4 } },
+      { t: '3–5 монет, в которых разобрался', w: { stopper: 2, sleuth: 1, farmer: 1 } },
+      { t: '40+ альтов: вдруг какой-то выстрелит', w: { hamster: 4 } },
+      { t: 'Стейблы и спокойствие', w: { zen: 4 } }
+    ] },
+  { q: 'Друг пишет: «Срочно! Последний шанс, заходи!» Ты…',
+    a: [
+      { t: 'Уже нажал. Пока писал — уже купил', w: { hamster: 2, scalper: 2 } },
+      { t: 'Сначала спрошу адрес контракта и аудит', w: { sleuth: 4 } },
+      { t: 'Открою КриптоАнтискам-чеклист', w: { stopper: 4 } },
+      { t: 'Поставлю чат на mute и пойду пить чай', w: { zen: 4 } }
+    ] },
+  { q: 'Твой таймфрейм:',
+    a: [
+      { t: 'Одна минута', w: { scalper: 4 } },
+      { t: 'День-неделя', w: { stopper: 2, scalper: 1 } },
+      { t: 'Годы', w: { holder: 3, farmer: 2 } },
+      { t: '«Пока не вырастет»', w: { hamster: 2, holder: 1 } }
+    ] },
+  { q: 'Где-то раздают аирдроп. Ты…',
+    a: [
+      { t: 'Уже фермлю. У меня 12 кошельков', w: { farmer: 6 } },
+      { t: 'Проверю, не скам ли, и потом решу', w: { sleuth: 2, stopper: 1 } },
+      { t: 'Пришлю в чат мем об этом', w: { memlord: 5 } },
+      { t: 'Пропущу. Мне и так нормально', w: { zen: 2, holder: 1 } }
+    ] },
+  { q: 'Как у тебя с ключами и паролями?',
+    a: [
+      { t: '2FA везде, сид-фраза — на бумаге в сейфе', w: { stopper: 2, sleuth: 2 } },
+      { t: 'Записал на стикере… где-то был стикер', w: { memlord: 2, hamster: 1 } },
+      { t: 'Всё в голове. Я всё помню', w: { holder: 2, farmer: 1 } },
+      { t: 'Давно собираюсь навести порядок', w: { zen: 2, memlord: 1 } }
+    ] }
+];
+
+const LETTERS = ['А', 'Б', 'В', 'Г'];
+
+/* ================== state & DOM ================== */
+const state = { idx: 0, scores: {}, result: null, locked: false };
+const $ = id => document.getElementById(id);
+const quizCard = $('quizCard'), resultCard = $('resultCard');
+const qCounter = $('qCounter'), qText = $('qText'), qbarFill = $('qbarFill'), answersEl = $('answers');
+
+function addScores(w){
+  Object.keys(w).forEach(k => { state.scores[k] = (state.scores[k] || 0) + w[k]; });
+}
+
+function computeResult(){
+  const scored = ARCHETYPES.map(a => ({ a, s: state.scores[a.id] || 0 }));
+  scored.sort((x, y) => (y.s - x.s) || (ARCHETYPES.indexOf(x.a) - ARCHETYPES.indexOf(y.a)));
+  return { top: scored[0].a, topScore: scored[0].s, second: scored[1].a, secondScore: scored[1].s };
+}
+
+function renderQuestion(){
+  const item = QUIZ[state.idx];
+  qCounter.textContent = 'Вопрос ' + (state.idx + 1) + ' из ' + QUIZ.length;
+  qbarFill.style.width = ((state.idx + 1) / QUIZ.length * 100).toFixed(1) + '%';
+  qText.textContent = item.q;
+  answersEl.innerHTML = '';
+  item.a.forEach((ans, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'answer';
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = LETTERS[i];
+    const tx = document.createElement('span');
+    tx.textContent = ans.t;
+    b.appendChild(tag);
+    b.appendChild(tx);
+    b.addEventListener('click', () => choose(i, b));
+    answersEl.appendChild(b);
+  });
+}
+
+function choose(i, btn){
+  if (state.locked) return;
+  state.locked = true;
+  addScores(QUIZ[state.idx].a[i].w);
+  btn.classList.add('chosen');
+  Array.prototype.forEach.call(answersEl.children, el => { if (el !== btn) el.classList.add('dim'); });
+  quizCard.classList.add('swapout');
+  setTimeout(() => {
+    quizCard.classList.remove('swapout');
+    state.locked = false;
+    state.idx += 1;
+    if (state.idx < QUIZ.length){
+      renderQuestion();
+      retrigger(quizCard);
+    } else {
+      showResult();
+    }
+  }, 230);
+}
+
+function retrigger(el){
+  el.classList.remove('anin');
+  void el.offsetWidth;
+  el.classList.add('anin');
+}
+
+function showResult(){
+  const res = computeResult();
+  state.result = res;
+  const a = res.top;
+  $('rEmoji').textContent = a.emoji;
+  $('rName').textContent = a.name;
+  $('rTag').textContent = a.tag;
+  $('rDesc').textContent = a.desc;
+  $('rPower').textContent = a.power;
+  $('rWish').textContent = a.wish;
+  if (res.secondScore > 0 && res.second.id !== a.id){
+    $('rMix').textContent = 'С лёгкой примесью: ' + res.second.name.toLowerCase();
+  } else {
+    $('rMix').textContent = '';
+  }
+  quizCard.hidden = true;
+  resultCard.hidden = false;
+  retrigger(resultCard);
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
+}
+
+function restart(){
+  state.idx = 0; state.scores = {}; state.locked = false; state.result = null;
+  resultCard.hidden = true;
+  quizCard.hidden = false;
+  renderQuestion();
+  retrigger(quizCard);
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
+}
+
+/* ================== toast & copy ================== */
+const toastEl = $('toast');
+let toastTimer = 0;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+
+function shareText(){
+  const a = state.result ? state.result.top : null;
+  if (!a) return '';
+  let url = '';
+  try { url = window.location.href; } catch (e) {}
+  return 'Я — ' + a.name + ' ' + a.emoji + ' в крипте 2027. А ты кто? Тест: ' + url;
+}
+
+function fallbackCopy(t){
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = t;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    let ok = false;
+    try { ok = document.execCommand && document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    toast(ok ? 'Скопировано!' : 'Не удалось скопировать — текст: ' + t);
+  } catch (e) {
+    toast('Скопируйте текст: ' + t);
+  }
+}
+
+function copyShare(){
+  const t = shareText();
+  if (!t) return;
+  try {
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(
+        () => toast('Скопировано! Вставьте в чат или комментарии ✨'),
+        () => fallbackCopy(t)
+      );
+      return;
+    }
+  } catch (e) {}
+  fallbackCopy(t);
+}
+
+/* ================== result image (1080x1350) ================== */
+const FONT_STACK = '"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif';
+const EMOJI_STACK = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Symbol", sans-serif';
+
+function fitFont(gc, text, weight, maxSize, minSize, maxWidth){
+  let size = maxSize;
+  while (size > minSize){
+    gc.font = weight + ' ' + size + 'px ' + FONT_STACK;
+    if (gc.measureText(text).width <= maxWidth) break;
+    size -= 2;
+  }
+  return size;
+}
+
+function wrapCanvasText(gc, text, maxWidth){
+  const words = String(text).split(' ');
+  const lines = [];
+  let cur = '';
+  for (const w of words){
+    const test = cur ? cur + ' ' + w : w;
+    if (gc.measureText(test).width <= maxWidth || !cur){
+      cur = test;
+    } else {
+      lines.push(cur);
+      cur = w;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function drawTracked(gc, text, cx, y, fontSpec, color, spacing){
+  const prevAlign = gc.textAlign, prevBaseline = gc.textBaseline;
+  gc.font = fontSpec;
+  gc.fillStyle = color;
+  gc.textBaseline = 'middle';
+  gc.textAlign = 'left';
+  let total = 0;
+  const widths = [];
+  for (const ch of text){
+    const w = gc.measureText(ch).width;
+    widths.push(w);
+    total += w + spacing;
+  }
+  total -= spacing;
+  let x = cx - total / 2;
+  let i = 0;
+  for (const ch of text){
+    gc.fillText(ch, x, y);
+    x += widths[i] + spacing;
+    i++;
+  }
+  gc.textAlign = prevAlign;
+  gc.textBaseline = prevBaseline;
+}
+
+function renderResultCanvas(){
+  const res = state.result || computeResult();
+  const a = res.top;
+  const Wc = 1080, Hc = 1350;
+  const c = makeCanvas(Wc, Hc);
+  const gc = c.getContext('2d');
+
+  // background
+  const grad = gc.createLinearGradient(0, 0, 0, Hc);
+  grad.addColorStop(0, '#090e26');
+  grad.addColorStop(0.55, '#111238');
+  grad.addColorStop(1, '#1b1447');
+  gc.fillStyle = grad;
+  gc.fillRect(0, 0, Wc, Hc);
+
+  let rg = gc.createRadialGradient(Wc / 2, 320, 0, Wc / 2, 320, 560);
+  rg.addColorStop(0, 'rgba(52,211,153,0.16)');
+  rg.addColorStop(1, 'rgba(52,211,153,0)');
+  gc.fillStyle = rg;
+  gc.fillRect(0, 0, Wc, Hc);
+  rg = gc.createRadialGradient(Wc / 2, 220, 0, Wc / 2, 220, 420);
+  rg.addColorStop(0, 'rgba(139,92,246,0.18)');
+  rg.addColorStop(1, 'rgba(139,92,246,0)');
+  gc.fillStyle = rg;
+  gc.fillRect(0, 0, Wc, Hc);
+
+  // seeded stars
+  let seed = 20270101;
+  const srnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  for (let i = 0; i < 150; i++){
+    const x = srnd() * Wc, y = srnd() * Hc, r = 0.6 + srnd() * 1.8, al = 0.12 + srnd() * 0.45;
+    gc.fillStyle = 'rgba(255,255,255,' + al.toFixed(2) + ')';
+    gc.beginPath(); gc.arc(x, y, r, 0, TAU); gc.fill();
+  }
+
+  // header
+  drawTracked(gc, 'КРИПТО-НОВОСТИ  #1CPU = 1ГОЛОС', Wc / 2, 86, '700 26px ' + FONT_STACK, '#f2c14e', 5);
+  drawTracked(gc, 'МОЙ НОВОГОДНИЙ ДИАГНОЗ · 2027', Wc / 2, 148, '700 22px ' + FONT_STACK, '#ffe9a8', 4);
+
+  // emoji
+  gc.textAlign = 'center';
+  gc.textBaseline = 'middle';
+  gc.font = '126px ' + EMOJI_STACK;
+  gc.fillText(a.emoji, Wc / 2, 296);
+
+  // name
+  const nameSize = fitFont(gc, a.name, '800', 82, 46, 940);
+  gc.font = '800 ' + nameSize + 'px ' + FONT_STACK;
+  gc.fillStyle = '#ffd679';
+  gc.fillText(a.name, Wc / 2, 446);
+
+  // ---- measure middle stack ----
+  gc.textAlign = 'center';
+  gc.font = '600 34px ' + FONT_STACK;
+  const tagLines = wrapCanvasText(gc, a.tag, 880);
+  gc.font = '400 27px ' + FONT_STACK;
+  const descLines = wrapCanvasText(gc, a.desc, 880);
+  gc.font = '600 27px ' + FONT_STACK;
+  const powerLines = wrapCanvasText(gc, a.power, 880);
+  const wishLines = wrapCanvasText(gc, a.wish, 880);
+
+  const TAG_LH = 44, DESC_LH = 40, BLOCK_LH = 38;
+  const hTag = tagLines.length * TAG_LH;
+  const hDesc = descLines.length * DESC_LH;
+  const hPower = 40 + powerLines.length * BLOCK_LH;
+  const hWish = 40 + wishLines.length * BLOCK_LH;
+  const GAP1 = 18, GAP2 = 26, GAP3 = 24;
+  const naturalH = hTag + GAP1 + hDesc + GAP2 + hPower + GAP3 + hWish;
+
+  const AREA_TOP = 500, AREA_BOTTOM = 1180;
+  let y = AREA_TOP + (naturalH < (AREA_BOTTOM - AREA_TOP) ? (AREA_BOTTOM - AREA_TOP - naturalH) / 2 : 0);
+
+  // tagline
+  gc.textAlign = 'center';
+  gc.textBaseline = 'middle';
+  gc.font = '600 34px ' + FONT_STACK;
+  gc.fillStyle = '#e2e6ff';
+  for (const ln of tagLines){ gc.fillText(ln, Wc / 2, y); y += TAG_LH; }
+  y += GAP1;
+
+  // desc
+  gc.font = '400 27px ' + FONT_STACK;
+  gc.fillStyle = '#aab2d6';
+  for (const ln of descLines){ gc.fillText(ln, Wc / 2, y); y += DESC_LH; }
+  y += GAP2;
+
+  // power block
+  drawTracked(gc, 'СУПЕРСИЛА', Wc / 2, y + 10, '700 21px ' + FONT_STACK, '#f2c14e', 4);
+  gc.textAlign = 'center';
+  gc.textBaseline = 'middle';
+  gc.font = '600 27px ' + FONT_STACK;
+  gc.fillStyle = '#e8ecff';
+  let ty = y + 44;
+  for (const ln of powerLines){ gc.fillText(ln, Wc / 2, ty); ty += BLOCK_LH; }
+  y += hPower + GAP3;
+
+  // wish block
+  drawTracked(gc, 'ПОЖЕЛАНИЕ НА 2027', Wc / 2, y + 10, '700 21px ' + FONT_STACK, '#f2c14e', 4);
+  gc.textAlign = 'center';
+  gc.textBaseline = 'middle';
+  gc.font = '600 27px ' + FONT_STACK;
+  gc.fillStyle = '#e8ecff';
+  ty = y + 44;
+  for (const ln of wishLines){ gc.fillText(ln, Wc / 2, ty); ty += BLOCK_LH; }
+
+  // footer
+  gc.textAlign = 'center';
+  gc.textBaseline = 'middle';
+  gc.strokeStyle = 'rgba(255,255,255,0.14)';
+  gc.lineWidth = 1.5;
+  gc.beginPath(); gc.moveTo(140, 1212); gc.lineTo(940, 1212); gc.stroke();
+  gc.font = '800 30px ' + FONT_STACK;
+  gc.fillStyle = '#f2c14e';
+  gc.fillText('max.ru/channel_se14469211_biz', Wc / 2, 1258);
+  gc.font = '400 22px ' + FONT_STACK;
+  gc.fillStyle = '#8f98bd';
+  gc.fillText('Пройди тест в канале «Крипто-новости»', Wc / 2, 1302);
+
+  return c;
+}
+
+function saveResultImage(){
+  let c;
+  try { c = renderResultCanvas(); } catch (e) { toast('Не удалось собрать картинку'); return; }
+  try {
+    if (typeof c.toBlob !== 'function'){ toast('Скачивание недоступно в этом окне'); return; }
+    c.toBlob(blob => {
+      if (!blob){ toast('Не удалось собрать картинку'); return; }
+      try {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'kto-ty-v-kripte-2027.png';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+        toast('Картинка сохранена ✨');
+      } catch (e) {
+        toast('Скачивание недоступно — откройте тест на сайте');
+      }
+    }, 'image/png');
+  } catch (e) {
+    toast('Скачивание недоступно — откройте тест на сайте');
+  }
+}
+
+/* ================== wiring ================== */
+$('retryBtn').addEventListener('click', restart);
+$('shareBtn').addEventListener('click', copyShare);
+$('saveBtn').addEventListener('click', saveResultImage);
+
+let resizeTimer = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(buildBg, 160);
+});
+
+/* ================== boot ================== */
+buildBg();
+renderQuestion();
+requestAnimationFrame(frame);
+
+if (window.__QUIZ_TEST__){
+  window.__quizDebug = { renderResultCanvas, computeResult, state, QUIZ, ARCHETYPES };
+}
+
+})();
+</script>
+</body>
+</html>
